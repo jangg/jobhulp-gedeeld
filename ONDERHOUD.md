@@ -647,8 +647,12 @@ gebruikt). Er kunnen meerdere bijeenkomsten tegelijk lopen, van elke soort.
 - **Aanmeldlijst** (`bijeenkomst.php?id=`): gegevens, wie er komen, en voor een
   genodigde de knoppen *Ja, ik kom* / *Nee, ik kom niet* met een opmerking.
 - **Beheer** (`bijeenkomst_beheer.php`, alleen de beheerder): titel, datum,
-  tijden, locatie, tekst; genodigden (standaard alle maatjes met een account,
-  uitvinken kan); mail versturen aan alle genodigden of als herinnering alleen
+  tijden, locatie, tekst; genodigden: iedereen in de tabel `maatje` met een
+  account, dus dezelfde mensen als op het Systeem-scherm
+  (`Maatje::metGebruiker()`), in twee groepen: *Maatjes* (`person.type = 'mtj'`,
+  bij een nieuwe bijeenkomst aangevinkt) en *Externen en overigen* (niet
+  aangevinkt). Het type kun je in het WAS niet wijzigen; een nieuw maatje krijgt
+  altijd 'mtj'; mail versturen aan alle genodigden of als herinnering alleen
   aan wie nog niet heeft gereageerd; testmail naar jezelf; verwijderen
   (`delind = 'j'`). Met het recht `presentie_anderen` kun je op de aanmeldlijst
   anderen aan- of afmelden.
@@ -666,8 +670,8 @@ gebruikt). Er kunnen meerdere bijeenkomsten tegelijk lopen, van elke soort.
   twee links op het scherm.
 - Database: tabellen `bijeenkomst` en `uitnodiging`
   (`migraties/2026-12-04_bijeenkomsten.sql`). Classes: `class/c_bijeenkomst.php`
-  en `class/c_uitnodiging.php` (nieuw). Bij het samenvoegen met `main` deze twee
-  ook naar de andere drie sites kopiëren (`./vergelijk.sh`), en
+  en `class/c_uitnodiging.php` (nieuw), `class/c_maatje.php` (uitgebreid). Bij
+  het samenvoegen met `main` deze drie ook naar de andere drie sites kopiëren (`./vergelijk.sh`), en
   `includes/rechten.php` naar Culemborg (andere omschrijving van
   `presentie_anderen`).
 
