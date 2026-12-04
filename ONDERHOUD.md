@@ -640,10 +640,10 @@ branch `uitnodiging`). Vervangt de oude aanmeldlijst voor maatjesavonden
 (`pages/presence_list.php` stuurt nu door; `person.presentInd` wordt niet meer
 gebruikt). Er kunnen meerdere bijeenkomsten tegelijk lopen, van elke soort.
 
-- **Overzicht** (`bijeenkomsten.php`, menu Beheer > Bijeenkomsten, alleen voor
-  de beheerder): komende bijeenkomsten met de aantallen ja/nee/nog niet en je
-  eigen antwoord; ook de voorbije. De pagina zelf is voor iedereen die is
-  ingelogd bereikbaar, maar staat niet in hun menu.
+- **Overzicht** (`bijeenkomsten.php`): komende bijeenkomsten met de aantallen
+  ja/nee/nog niet en je eigen antwoord; ook de voorbije. Voor iedereen via
+  Overige info > Bijeenkomsten (aan-/afmelden); de beheerder ziet hier ook de
+  knoppen om te maken en te beheren, en heeft het menu-item Beheer > Bijeenkomsten.
 - **Aanmeldlijst** (`bijeenkomst.php?id=`): gegevens, wie er komen, en voor een
   genodigde de knoppen *Ja, ik kom* / *Nee, ik kom niet* met een opmerking.
 - **Beheer** (`bijeenkomst_beheer.php`, alleen de beheerder): titel, datum,
