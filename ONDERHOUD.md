@@ -640,16 +640,18 @@ branch `uitnodiging`). Vervangt de oude aanmeldlijst voor maatjesavonden
 (`pages/presence_list.php` stuurt nu door; `person.presentInd` wordt niet meer
 gebruikt). Er kunnen meerdere bijeenkomsten tegelijk lopen, van elke soort.
 
-- Menu **Bijeenkomsten** (`bijeenkomsten.php`): komende bijeenkomsten met de
-  aantallen ja/nee/nog niet en je eigen antwoord; ook de voorbije.
+- **Overzicht** (`bijeenkomsten.php`, menu Beheer > Bijeenkomsten, alleen voor
+  de beheerder): komende bijeenkomsten met de aantallen ja/nee/nog niet en je
+  eigen antwoord; ook de voorbije. De pagina zelf is voor iedereen die is
+  ingelogd bereikbaar, maar staat niet in hun menu.
 - **Aanmeldlijst** (`bijeenkomst.php?id=`): gegevens, wie er komen, en voor een
   genodigde de knoppen *Ja, ik kom* / *Nee, ik kom niet* met een opmerking.
-- **Beheer** (`bijeenkomst_beheer.php`, recht `presentie_anderen`): titel, datum,
+- **Beheer** (`bijeenkomst_beheer.php`, alleen de beheerder): titel, datum,
   tijden, locatie, tekst; genodigden (standaard alle maatjes met een account,
   uitvinken kan); mail versturen aan alle genodigden of als herinnering alleen
   aan wie nog niet heeft gereageerd; testmail naar jezelf; verwijderen
-  (`delind = 'j'`). Met hetzelfde recht kun je op de aanmeldlijst anderen aan-
-  of afmelden.
+  (`delind = 'j'`). Met het recht `presentie_anderen` kun je op de aanmeldlijst
+  anderen aan- of afmelden.
 - In de mail zitten twee knoppen met een persoonlijke link naar
   `rsvp.php?t=<token>&a=ja|nee`. Inloggen is niet nodig. In de database staat
   alleen de sha256-hash (`uitnodiging.token_hash`). Elke nieuwe mail aan iemand
