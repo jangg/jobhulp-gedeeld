@@ -635,42 +635,39 @@ hem terug als tekst om op te slaan.
 **`pages/presence_list.php` in Culemborg** (presentielijst maatjesavonden): Jan
 past die met de hand aan; hij staat bewust niet in git.
 
-**Uitnodiging maatjesavond met knoppen in de mail** (dec 2026, eerst Zoetermeer,
-branch `uitnodiging`): Beheer > *Uitnodiging maatjesavond* (`uitnodiging.php`,
-recht `presentie_anderen`). Je vult de datum, het onderwerp en een tekst in;
-elk maatje krijgt een mail met de knoppen *Ja, ik kom* en *Nee, ik kom niet*.
+**Bijeenkomsten met aan-/afmelden via de mail** (dec 2026, eerst Zoetermeer,
+branch `uitnodiging`). Vervangt de oude aanmeldlijst voor maatjesavonden
+(`pages/presence_list.php` stuurt nu door; `person.presentInd` wordt niet meer
+gebruikt). Er kunnen meerdere bijeenkomsten tegelijk lopen, van elke soort.
 
-- Elke knop is een persoonlijke link naar `rsvp.php?t=<token>&a=ja|nee`. Inloggen
-  is niet nodig: de token bewijst wie het is. In de database staat alleen de
-  sha256-hash (`user.rsvp_hash`), net als bij "wachtwoord vergeten".
-- De link werkt tot en met de dag van de maatjesavond (`user.rsvp_expires`). Een
-  nieuwe uitnodiging maakt de oude links ongeldig.
+- Menu **Bijeenkomsten** (`bijeenkomsten.php`): komende bijeenkomsten met de
+  aantallen ja/nee/nog niet en je eigen antwoord; ook de voorbije.
+- **Aanmeldlijst** (`bijeenkomst.php?id=`): gegevens, wie er komen, en voor een
+  genodigde de knoppen *Ja, ik kom* / *Nee, ik kom niet* met een opmerking.
+- **Beheer** (`bijeenkomst_beheer.php`, recht `presentie_anderen`): titel, datum,
+  tijden, locatie, tekst; genodigden (standaard alle maatjes met een account,
+  uitvinken kan); mail versturen aan alle genodigden of als herinnering alleen
+  aan wie nog niet heeft gereageerd; testmail naar jezelf; verwijderen
+  (`delind = 'j'`). Met hetzelfde recht kun je op de aanmeldlijst anderen aan-
+  of afmelden.
+- In de mail zitten twee knoppen met een persoonlijke link naar
+  `rsvp.php?t=<token>&a=ja|nee`. Inloggen is niet nodig. In de database staat
+  alleen de sha256-hash (`uitnodiging.token_hash`). Elke nieuwe mail aan iemand
+  maakt een nieuwe token; de links in zijn vorige mail werken dan niet meer. De
+  links werken tot en met de dag van de bijeenkomst.
 - `rsvp.php` slaat bij het openen van de link (GET) nog **niets** op, maar toont
-  een knop *Bevestigen* (POST). Reden: virusscanners en Outlook Safe Links
-  openen links in mails automatisch; die zouden anders iemand aan- en weer
-  afmelden.
-- De keuze komt in `person.presentInd`, dezelfde kolom als de schuifknop op
-  `pages/presence_list.php`. De aanmeldlijst klopt dus vanzelf.
-- Twee soorten verzending: **Nieuwe maatjesavond** (alle keuzes eerst leeg met
-  `User::wisAanwezigheidMaatjes()`, alle maatjes krijgen de mail) of
-  **Herinnering** (alleen maatjes zonder ja/nee; de rest krijgt niets en houdt
-  zijn keuze en link). Staat er al een komende avond in de database, dan staat
-  Herinnering voorgeselecteerd.
-- Eerst een testmail naar jezelf: die bevat echte knoppen voor jouw eigen
-  aanmelding.
-- Database: `migraties/2026-12-04_uitnodiging-maatjesavond.sql`. Zonder die
-  migratie werkt de rest van het intranet gewoon; alleen deze functie niet.
-- De tekst over de avond wordt bewaard in de tabel `maatjesavond` (class
-  `Maatjesavond`, `class/c_maatjesavond.php`) en staat ook bovenaan
-  `pages/presence_list.php`. Opgeslagen bij *Versturen*, of los
-  met *Alleen de aanmeldpagina bijwerken*. Gewone tekst, geen HTML: een witregel
-  is een nieuwe alinea. Migratie: `migraties/2026-12-04_maatjesavond-tekst.sql`.
-  De aanmeldpagina hoeft dus niet meer met de hand te worden aangepast.
-- `class/c_user.php` is uitgebreid (`maakRsvpToken()`, `readUserWithRsvpToken()`,
-  `datumAvond()`, `zetAanwezig()`, `wisAanwezigheidMaatjes()`) en
-  `class/c_maatjesavond.php` is nieuw. Bij het samenvoegen met `main` deze
-  bestanden ook naar de andere drie sites kopiëren
-  (`./vergelijk.sh`); het is daar onschadelijk, ook zonder de migratie.
+  een opmerkingveld en een knop *Bevestigen* (POST). Reden: virusscanners en
+  Outlook Safe Links openen links in mails automatisch.
+- Tekst: gewone tekst, een witregel is een nieuwe alinea
+  (`Bijeenkomst::alineasHtml()`, doet ook `h()`).
+- Testmodus (`MAIL_TESTMODUS`): er gaat geen mail weg; bij een testmail staan de
+  twee links op het scherm.
+- Database: tabellen `bijeenkomst` en `uitnodiging`
+  (`migraties/2026-12-04_bijeenkomsten.sql`). Classes: `class/c_bijeenkomst.php`
+  en `class/c_uitnodiging.php` (nieuw). Bij het samenvoegen met `main` deze twee
+  ook naar de andere drie sites kopiëren (`./vergelijk.sh`), en
+  `includes/rechten.php` naar Culemborg (andere omschrijving van
+  `presentie_anderen`).
 
 ---
 
@@ -745,7 +742,6 @@ Claude Docs ("Draaiboek uitrol Culemborg").
   werkzoekenden als export aan de organisaties geven. **Er wordt niets gebouwd
   voordat beide besturen akkoord zijn.** De opgeslagen documenten (ook de
   intake-PDF's) gaan mee via `Document::verwijderAllesVan()`.
-- **Uitnodiging maatjesavond** (branch `uitnodiging` in `intra-jhmz`, 4 dec
-  2026): testen in MAMP, migratie draaien, daarna live in Zoetermeer;
-  Culemborg later.
+- **Bijeenkomsten** (branch `uitnodiging` in `intra-jhmz`, 4 dec 2026): testen
+  in MAMP, migratie draaien, daarna live in Zoetermeer; Culemborg later.
 - **MAMP PRO 7:** upgraden als er tijd is.
