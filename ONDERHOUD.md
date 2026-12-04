@@ -657,9 +657,16 @@ elk maatje krijgt een mail met de knoppen *Ja, ik kom* en *Nee, ik kom niet*.
   aanmelding.
 - Database: `migraties/2026-12-04_uitnodiging-maatjesavond.sql`. Zonder die
   migratie werkt de rest van het intranet gewoon; alleen deze functie niet.
+- De tekst over de avond wordt bewaard in de tabel `maatjesavond` (class
+  `Maatjesavond`, `class/c_maatjesavond.php`) en staat ook bovenaan
+  `pages/presence_list.php`. Opgeslagen bij *Verstuur naar alle maatjes*, of los
+  met *Alleen de aanmeldpagina bijwerken*. Gewone tekst, geen HTML: een witregel
+  is een nieuwe alinea. Migratie: `migraties/2026-12-04_maatjesavond-tekst.sql`.
+  De aanmeldpagina hoeft dus niet meer met de hand te worden aangepast.
 - `class/c_user.php` is uitgebreid (`maakRsvpToken()`, `readUserWithRsvpToken()`,
-  `datumAvond()`, `zetAanwezig()`, `wisAanwezigheidMaatjes()`). Bij het
-  samenvoegen met `main` dit bestand ook naar de andere drie sites kopiëren
+  `datumAvond()`, `zetAanwezig()`, `wisAanwezigheidMaatjes()`) en
+  `class/c_maatjesavond.php` is nieuw. Bij het samenvoegen met `main` deze
+  bestanden ook naar de andere drie sites kopiëren
   (`./vergelijk.sh`); het is daar onschadelijk, ook zonder de migratie.
 
 ---
