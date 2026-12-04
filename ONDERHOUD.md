@@ -635,6 +635,33 @@ hem terug als tekst om op te slaan.
 **`pages/presence_list.php` in Culemborg** (presentielijst maatjesavonden): Jan
 past die met de hand aan; hij staat bewust niet in git.
 
+**Uitnodiging maatjesavond met knoppen in de mail** (dec 2026, eerst Zoetermeer,
+branch `uitnodiging`): Beheer > *Uitnodiging maatjesavond* (`uitnodiging.php`,
+recht `presentie_anderen`). Je vult de datum, het onderwerp en een tekst in;
+elk maatje krijgt een mail met de knoppen *Ja, ik kom* en *Nee, ik kom niet*.
+
+- Elke knop is een persoonlijke link naar `rsvp.php?t=<token>&a=ja|nee`. Inloggen
+  is niet nodig: de token bewijst wie het is. In de database staat alleen de
+  sha256-hash (`user.rsvp_hash`), net als bij "wachtwoord vergeten".
+- De link werkt tot en met de dag van de maatjesavond (`user.rsvp_expires`). Een
+  nieuwe uitnodiging maakt de oude links ongeldig.
+- `rsvp.php` slaat bij het openen van de link (GET) nog **niets** op, maar toont
+  een knop *Bevestigen* (POST). Reden: virusscanners en Outlook Safe Links
+  openen links in mails automatisch; die zouden anders iemand aan- en weer
+  afmelden.
+- De keuze komt in `person.presentInd`, dezelfde kolom als de schuifknop op
+  `pages/presence_list.php`. De aanmeldlijst klopt dus vanzelf.
+- Vinkje "terugzetten" (standaard aan): bij versturen worden alle keuzes eerst
+  leeggemaakt (`User::wisAanwezigheidMaatjes()`), voor een nieuwe avond.
+- Eerst een testmail naar jezelf: die bevat echte knoppen voor jouw eigen
+  aanmelding.
+- Database: `migraties/2026-12-04_uitnodiging-maatjesavond.sql`. Zonder die
+  migratie werkt de rest van het intranet gewoon; alleen deze functie niet.
+- `class/c_user.php` is uitgebreid (`maakRsvpToken()`, `readUserWithRsvpToken()`,
+  `datumAvond()`, `zetAanwezig()`, `wisAanwezigheidMaatjes()`). Bij het
+  samenvoegen met `main` dit bestand ook naar de andere drie sites kopiëren
+  (`./vergelijk.sh`); het is daar onschadelijk, ook zonder de migratie.
+
 ---
 
 ## 9. Als er iets misgaat
@@ -708,4 +735,7 @@ Claude Docs ("Draaiboek uitrol Culemborg").
   werkzoekenden als export aan de organisaties geven. **Er wordt niets gebouwd
   voordat beide besturen akkoord zijn.** De opgeslagen documenten (ook de
   intake-PDF's) gaan mee via `Document::verwijderAllesVan()`.
+- **Uitnodiging maatjesavond** (branch `uitnodiging` in `intra-jhmz`, 4 dec
+  2026): testen in MAMP, migratie draaien, daarna live in Zoetermeer;
+  Culemborg later.
 - **MAMP PRO 7:** upgraden als er tijd is.
