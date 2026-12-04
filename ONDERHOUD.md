@@ -651,15 +651,18 @@ elk maatje krijgt een mail met de knoppen *Ja, ik kom* en *Nee, ik kom niet*.
   afmelden.
 - De keuze komt in `person.presentInd`, dezelfde kolom als de schuifknop op
   `pages/presence_list.php`. De aanmeldlijst klopt dus vanzelf.
-- Vinkje "terugzetten" (standaard aan): bij versturen worden alle keuzes eerst
-  leeggemaakt (`User::wisAanwezigheidMaatjes()`), voor een nieuwe avond.
+- Twee soorten verzending: **Nieuwe maatjesavond** (alle keuzes eerst leeg met
+  `User::wisAanwezigheidMaatjes()`, alle maatjes krijgen de mail) of
+  **Herinnering** (alleen maatjes zonder ja/nee; de rest krijgt niets en houdt
+  zijn keuze en link). Staat er al een komende avond in de database, dan staat
+  Herinnering voorgeselecteerd.
 - Eerst een testmail naar jezelf: die bevat echte knoppen voor jouw eigen
   aanmelding.
 - Database: `migraties/2026-12-04_uitnodiging-maatjesavond.sql`. Zonder die
   migratie werkt de rest van het intranet gewoon; alleen deze functie niet.
 - De tekst over de avond wordt bewaard in de tabel `maatjesavond` (class
   `Maatjesavond`, `class/c_maatjesavond.php`) en staat ook bovenaan
-  `pages/presence_list.php`. Opgeslagen bij *Verstuur naar alle maatjes*, of los
+  `pages/presence_list.php`. Opgeslagen bij *Versturen*, of los
   met *Alleen de aanmeldpagina bijwerken*. Gewone tekst, geen HTML: een witregel
   is een nieuwe alinea. Migratie: `migraties/2026-12-04_maatjesavond-tekst.sql`.
   De aanmeldpagina hoeft dus niet meer met de hand te worden aangepast.
