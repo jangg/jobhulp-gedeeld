@@ -637,7 +637,7 @@ past die met de hand aan; hij staat bewust niet in git.
 
 **Bijeenkomsten met aan-/afmelden via de mail** (dec 2026, eerst Zoetermeer,
 branch `uitnodiging`). Vervangt de oude aanmeldlijst voor maatjesavonden
-(`pages/presence_list.php` stuurt nu door; `person.presentInd` wordt niet meer
+(`pages/presence_list.php` stuurt nu door, in beide intranetten in git; `person.presentInd` wordt niet meer
 gebruikt). Er kunnen meerdere bijeenkomsten tegelijk lopen, van elke soort.
 
 - **Overzicht** (`bijeenkomsten.php`): komende bijeenkomsten met de aantallen
@@ -730,6 +730,7 @@ Sinds 18 nov 2026 hebben Zoetermeer en Culemborg dezelfde functies.
 | Intake-PDF opslaan in DBS | live (13 nov) | live (18 nov) |
 | Instructievideo's in het intranet | live (18 nov) | live (18 nov) |
 | Voorbeeldvenster documenten (bekijken zonder downloaden) | live (22 nov) | live (22 nov) |
+| Bijeenkomsten (aan-/afmelden via de mail) | live (5 dec) | branch `bijeenkomsten` (6 dec) |
 
 Alle vier de sites staan op `main`, en `main` is gelijk aan wat op de server
 staat (tag `op-server`). `class/` en `includes/rechten.php` zijn in alle sites
@@ -748,6 +749,9 @@ Claude Docs ("Draaiboek uitrol Culemborg").
   werkzoekenden als export aan de organisaties geven. **Er wordt niets gebouwd
   voordat beide besturen akkoord zijn.** De opgeslagen documenten (ook de
   intake-PDF's) gaan mee via `Document::verwijderAllesVan()`.
-- **Bijeenkomsten** (branch `uitnodiging` in `intra-jhmz`, 4 dec 2026): testen
-  in MAMP, migratie draaien, daarna live in Zoetermeer; Culemborg later.
+- **Bijeenkomsten Culemborg** (branch `bijeenkomsten` in `intra-culemborg` en
+  `pub-jhc`, 6 dec 2026): migratie `2026-12-04_bijeenkomsten.sql` draaien
+  (niet de opruimmigratie), testen in MAMP, dan live. `pages/presence_list.php`
+  staat in Culemborg nu weer in git (doorverwijzing, gelijk aan Zoetermeer); de
+  laatste handmatige versie staat in `backup oude websites/`.
 - **MAMP PRO 7:** upgraden als er tijd is.
