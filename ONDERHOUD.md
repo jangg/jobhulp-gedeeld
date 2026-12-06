@@ -144,6 +144,9 @@ Het kijkt naar de **wijzigingsdatum**, niet naar de inhoud. Daardoor:
   veranderd zijn. Git heeft ze opnieuw op schijf gezet. Dat kan geen kwaad: ze
   worden overschreven met dezelfde inhoud.
 - Wat met een ander programma is geüpload (vroeger Transmit), weet Nova niet.
+- Bestanden die Claude via de verbinding met de Mac heeft gewijzigd, ziet Nova
+  soms niet als veranderd. Vraag Claude dan de wijzigingsdatum bij te werken
+  (`touch`) en open het project in Nova opnieuw (zo opgelost op 6 dec 2026).
 
 **Na het publiceren:** kijk op de live-site of de wijziging werkt.
 
@@ -730,7 +733,7 @@ Sinds 18 nov 2026 hebben Zoetermeer en Culemborg dezelfde functies.
 | Intake-PDF opslaan in DBS | live (13 nov) | live (18 nov) |
 | Instructievideo's in het intranet | live (18 nov) | live (18 nov) |
 | Voorbeeldvenster documenten (bekijken zonder downloaden) | live (22 nov) | live (22 nov) |
-| Bijeenkomsten (aan-/afmelden via de mail) | live (5 dec) | branch `bijeenkomsten` (6 dec) |
+| Bijeenkomsten (aan-/afmelden via de mail) | live (5 dec) | live (6 dec) |
 
 Alle vier de sites staan op `main`, en `main` is gelijk aan wat op de server
 staat (tag `op-server`). `class/` en `includes/rechten.php` zijn in alle sites
@@ -749,9 +752,4 @@ Claude Docs ("Draaiboek uitrol Culemborg").
   werkzoekenden als export aan de organisaties geven. **Er wordt niets gebouwd
   voordat beide besturen akkoord zijn.** De opgeslagen documenten (ook de
   intake-PDF's) gaan mee via `Document::verwijderAllesVan()`.
-- **Bijeenkomsten Culemborg** (branch `bijeenkomsten` in `intra-culemborg` en
-  `pub-jhc`, 6 dec 2026): migratie `2026-12-04_bijeenkomsten.sql` draaien
-  (niet de opruimmigratie), testen in MAMP, dan live. `pages/presence_list.php`
-  staat in Culemborg nu weer in git (doorverwijzing, gelijk aan Zoetermeer); de
-  laatste handmatige versie staat in `backup oude websites/`.
 - **MAMP PRO 7:** upgraden als er tijd is.
