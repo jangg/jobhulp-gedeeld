@@ -489,7 +489,7 @@ De classes in `c_documenten.php` (alle methodes zijn `static`, dus `Document::zo
 
 | Class | Voor |
 |---|---|
-| `Instelling` | instellingen van de beheerder (soorten, max. grootte, maxima) |
+| `Instelling` | instellingen van de beheerder (soorten, max. grootte, maxima; ook de datums van het kersteffect) |
 | `DocMap` | mappen |
 | `Document` | documenten, rechten, uploaden, opslaan, opruimen |
 
@@ -620,6 +620,17 @@ In beide intranetten hetzelfde doen.
 databases (lokaal in MAMP, later op de server via phpMyAdmin), daarna
 `./vergelijk.sh` (moet twee keer OK geven). Een migratie die maar voor één site
 is, krijgt `_jhmz` of `_culemborg` in de naam.
+
+**Kersteffect op de homepage** (Beheer > Kersteffect, `kersteffect.php`, dec 2026,
+eerst Zoetermeer): de beheerder kiest een ingangsdatum en een einddatum. Van de
+eerste tot en met de laatste dag krijgt `home.php` een winterse achtergrond en
+vallende sneeuw; daarna gaat het vanzelf uit. De opmaak staat in `css/kerst.css`.
+De datums staan in de tabel `instelling` (sleutels `kerst_van` en `kerst_tot`,
+als JJJJ-MM-DD); `Instelling::kerstActief()` zegt of het effect vandaag aan is.
+Er is dus geen migratie nodig. De sneeuwvlokjes komen van een externe adres
+(`s3-eu-west-1.amazonaws.com/static-ressources`); valt dat ooit weg, zet dan de
+drie plaatjes in `img_fixed/` en pas de adressen in `css/kerst.css` aan.
+Pas `home.php` dus niet meer met de hand aan voor de kerst.
 
 **Nieuwe map** waarin alleen PHP-bestanden komen die nooit direct geopend worden
 (zoals `class/`, `includes/`): kopieer de `.htaccess` uit `includes/` erin.
