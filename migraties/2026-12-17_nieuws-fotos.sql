@@ -1,7 +1,8 @@
 -- ==================================================================
 -- Migratie 2026-12-17 — afbeeldingen bij nieuwsberichten (zoals smvintra)
--- Voor: Zoetermeer (MAMP: intraDB, daarna Versio). Culemborg volgt later.
--- Hoort bij git-branch nieuws-fotos (intra-jhmz en pub-jhmz).
+-- Voor: Zoetermeer én Culemborg (eerst lokaal in MAMP, daarna Versio).
+--       Dezelfde migratie voor beide databases.
+-- Hoort bij git-branch nieuws-fotos (alle vier de sites).
 --
 -- Uitvoeren in phpMyAdmin: kies de database, tab "SQL", plak dit
 -- bestand en klik op "Start". Maak vooraf een export/back-up.

@@ -621,8 +621,8 @@ databases (lokaal in MAMP, later op de server via phpMyAdmin), daarna
 `./vergelijk.sh` (moet twee keer OK geven). Een migratie die maar voor één site
 is, krijgt `_jhmz` of `_culemborg` in de naam.
 
-**Afbeeldingen bij nieuwsberichten** (Beheer > Nieuwsberichten, dec 2026, eerst
-Zoetermeer, overgenomen van smvintra): een bericht heeft zoveel afbeeldingen als
+**Afbeeldingen bij nieuwsberichten** (Beheer > Nieuwsberichten, dec 2026, beide
+intranetten, overgenomen van smvintra): een bericht heeft zoveel afbeeldingen als
 je wilt, in de tabel `newsitem_pic` (migratie `2026-12-17_nieuws-fotos.sql`). Per
 afbeelding: bestand uit `img/`, breedte in %, links of rechts, en **ruimte
 erboven** in regels (0 tot 10, stappen van een halve regel). Op de homepage staan
