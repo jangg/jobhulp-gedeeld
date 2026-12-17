@@ -625,9 +625,10 @@ is, krijgt `_jhmz` of `_culemborg` in de naam.
 Zoetermeer, overgenomen van smvintra): een bericht heeft zoveel afbeeldingen als
 je wilt, in de tabel `newsitem_pic` (migratie `2026-12-17_nieuws-fotos.sql`). Per
 afbeelding: bestand uit `img/`, breedte in %, links of rechts, en **ruimte
-erboven** in regels (0 tot 10, stappen van een halve regel). Op de homepage staat
-de eerste afbeelding boven de tekst, de rest eronder (`nieuwsFiguur()` in
-`home.php`). De ruimte gebruikt de CSS-eenheid `lh` (een regelhoogte), met
+erboven** in regels (0 tot 10, stappen van een halve regel). Op de homepage staan
+alle afbeeldingen bovenaan onder elkaar (de 2e en volgende met `clear: both`),
+met de tekst ernaast; de button komt pas onder de tekst én de laatste afbeelding
+(`nieuwsFiguur()` en `getMsgs()` in `home.php`). De ruimte gebruikt de CSS-eenheid `lh` (een regelhoogte), met
 `rem` als reserve voor oude browsers. De oude kolommen `picfile1..4` in
 `newsitem` worden niet meer gebruikt; `$newsitem->picfile1` geeft nog wel de
 eerste afbeelding (voor `pub-jhmz/nieuwsbericht.php`).
