@@ -621,6 +621,17 @@ databases (lokaal in MAMP, later op de server via phpMyAdmin), daarna
 `./vergelijk.sh` (moet twee keer OK geven). Een migratie die maar voor één site
 is, krijgt `_jhmz` of `_culemborg` in de naam.
 
+**Afbeeldingen bij nieuwsberichten** (Beheer > Nieuwsberichten, dec 2026, eerst
+Zoetermeer, overgenomen van smvintra): een bericht heeft zoveel afbeeldingen als
+je wilt, in de tabel `newsitem_pic` (migratie `2026-12-17_nieuws-fotos.sql`). Per
+afbeelding: bestand uit `img/`, breedte in %, links of rechts, en **ruimte
+erboven** in regels (0 tot 10, stappen van een halve regel). Op de homepage staat
+de eerste afbeelding boven de tekst, de rest eronder (`nieuwsFiguur()` in
+`home.php`). De ruimte gebruikt de CSS-eenheid `lh` (een regelhoogte), met
+`rem` als reserve voor oude browsers. De oude kolommen `picfile1..4` in
+`newsitem` worden niet meer gebruikt; `$newsitem->picfile1` geeft nog wel de
+eerste afbeelding (voor `pub-jhmz/nieuwsbericht.php`).
+
 **Kersteffect op de homepage** (Beheer > Kersteffect, `kersteffect.php`, dec 2026,
 eerst Zoetermeer): de beheerder kiest een ingangsdatum en een einddatum. Van de
 eerste tot en met de laatste dag krijgt `home.php` een winterse achtergrond en
